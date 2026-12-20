@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap"><link rel="stylesheet" href="/assets/site.css"><title>Sign up for RememberMe texts</title>
+<style>
+form { display: grid; gap: 14px; }
+label.field { font-weight: 700; }
+input[type=tel] { font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); max-width: 280px; width: 100%; }
+input[type=tel]:focus-visible, input[type=checkbox]:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.consent { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 0.95rem; }
+.consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); }
+button { font: inherit; font-weight: 700; justify-self: start; padding: 10px 22px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+#status { margin: 0; }
+#status.err { color: #c0392b; }
+</style></head>
+<body><main>
+<div class="mark" aria-hidden="true">🕯️</div>
+<h1>Sign up for RememberMe texts</h1>
+<p class="muted">RememberMe is a private memorial chat that texts you in the voice of a loved one who has died, built from past conversations you import. Every chat is an AI and says so.</p>
+
+<div class="card">
+<form id="signup" novalidate>
+<label class="field" for="phone">Your mobile number</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567" required>
+<label class="consent" for="consent">
+<input id="consent" name="consent" type="checkbox" required>
+<span>I agree to receive text messages from RememberMe, including conversational replies and optional reminders. Message frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. See our <a href="/rememberme/privacy/">Privacy Policy</a> and <a href="/rememberme/terms/">Terms</a>.</span>
+</label>
+<button id="submit" type="submit" disabled>Text me a code</button>
+<p id="status" role="status" class="muted"></p>
+</form>
+</div>
+
+<h2>What happens next</h2>
+<div class="card">
+<dl>
+<dt>1. Confirm your number</dt>
+<dd>We text a 6-digit code to the number you entered. Entering it confirms the number is yours.</dd>
+<dt>2. Build your chat</dt>
+<dd>You import past conversations with your loved one and confirm you have the family's consent.</dd>
+<dt>3. Get your first text</dt>
+<dd>When the chat is ready it texts you from its own number: "RememberMe: This number is an AI recreation of [name], made from their past texts. It is not [name]. Save it to [name]'s contact and text anytime. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out." After that it replies when you text it, plus key-date texts only if you turn them on.</dd>
+</dl>
+</div>
+<p class="muted">Texting RememberMe is not required to buy anything. We collect numbers only through this form, and never share or sell your number or opt-in data for marketing.</p>
+
+<nav><a href="/rememberme/">About RememberMe</a><a href="/rememberme/privacy/">Privacy Policy</a><a href="/rememberme/terms/">Terms of Service</a></nav>
+<footer>Questions? Email <a href="mailto:getrememberme@gmail.com">getrememberme@gmail.com</a>.</footer>
+</main>
+<script>
+{
+  const form = document.getElementById('signup');
+  const phone = document.getElementById('phone');
+  const consent = document.getElementById('consent');
+  const submit = document.getElementById('submit');
+  const status = document.getElementById('status');
+  const digits = () => phone.value.replace(/\D/g, '');
+  const valid = () => (digits().length === 10 || (digits().length === 11 && digits()[0] === '1'));
+  const update = () => { submit.disabled = !consent.checked; };
+  consent.addEventListener('change', update);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!valid()) { status.className = 'err'; status.textContent = 'Enter a US mobile number, like (555) 123-4567.'; phone.focus(); return; }
+    if (!consent.checked) { status.className = 'err'; status.textContent = 'Tick the box to agree to receive texts.'; return; }
+    // RememberMe is in private testing, so this page doesn't send a code yet.
+    status.className = 'muted';
+    status.textContent = 'RememberMe is invite-only while in private testing, so no code was sent. Email getrememberme@gmail.com to request access. Once your number is added, you\'ll sign up with this same form and agreement and get your 6-digit code by text.';
+  });
+  update();
+}
+</script>
+</body></html>
