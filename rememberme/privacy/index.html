@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap"><link rel="stylesheet" href="/assets/site.css"><title>RememberMe Privacy Policy</title></head>
 <body><main>
 <h1>RememberMe Privacy Policy</h1>
-<p class="muted">Last updated December 21, 2026</p>
+<p class="muted">Last updated December 22, 2026</p>
 <p>RememberMe is a private memorial chat. You import past messages with a family member who has died, and RememberMe builds an AI that writes to you in their voice, by text message, on our website or in the RememberMe iPhone app. Because these messages are personal, we collect as little as we can and never sell any of it. This page explains what we keep, why, and who else sees it.</p>
 
 <h2>Your account</h2>
@@ -46,8 +46,11 @@
 <h2>How long we keep data</h2>
 <p>We keep your data while your chat exists. When you delete a chat on the website, we delete its imported conversation, profile, key dates, photos, videos, voice messages and texts, and release its phone number. If you import a conversation but never pay for it, we delete it after 7 days. If a subscription stays unpaid or is canceled, the chat is paused and its phone number is released (90 days after a payment lapses, or 30 days after you cancel); you can still delete everything at any time. When you delete your account (in the iPhone app's Settings, or by emailing us), we delete all of your chats and everything listed above, along with your email, phone number and push tokens. Sign-in codes expire within minutes. Sign-in links expire within 15 minutes. Stripe and Apple keep payment records as the law requires. Copies at our service providers are removed on their own schedules.</p>
 
+<h2>Where your data is stored</h2>
+<p>RememberMe runs on servers rented from Fly.io in the United States. Our database (your account, chats, texts and key dates) is a managed database at Fly.io. The imported conversations, profiles, photos, videos and voice messages are kept in Tigris object storage, which works with Fly.io, and we encrypt them ourselves before they are stored, so the storage provider can't read them. We use Upstash, through Fly.io, only to count sign-in attempts and messages to stop abuse; it holds scrambled counters, never your phone number, email, address or messages. These providers store data for us and don't use it for anything else.</p>
+
 <h2>Security</h2>
-<p>Data is stored on servers we control, is sent over encrypted connections, photos, videos and voice messages are encrypted at rest, and is reachable only by your signed-in account. No system is perfectly secure, so please contact us if you notice a problem.</p>
+<p>Data is sent over encrypted connections and is reachable only by your signed-in account. Imported conversations, profiles, photos, videos and voice messages are encrypted at rest with keys only RememberMe holds, and our database is encrypted at rest by our provider. No system is perfectly secure, so please contact us if you notice a problem.</p>
 
 <h2>Children</h2>
 <p>RememberMe is for adults 18 and over and isn't directed at children.</p>
