@@ -1,23 +1,365 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap"><link rel="stylesheet" href="/assets/site.css"><title>RememberMe</title></head>
-<body><main>
-<div class="mark" aria-hidden="true">🕯️</div>
-<h1>RememberMe</h1>
-<p>RememberMe is a private memorial chat. You import past text conversations with a family member who has died, and RememberMe builds an AI that texts back in their voice, so you can share a memory or say good morning again. Every number says plainly that it is an AI, not the person.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RememberMe: a private chat in the voice of someone you've lost</title>
+<meta name="description" content="RememberMe uses the texts you shared with someone who has died to make a private chat that writes back the way they did. Always labeled as an AI, only for you, and yours to pause or delete.">
+<meta property="og:title" content="RememberMe">
+<meta property="og:description" content="A private chat, made from your old texts, that writes back the way they did.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbfaf7, #0f1017);
+  --ink: light-dark(#1c1a17, #ecebf2);
+  --muted: light-dark(#5f5b55, #a5a3b0);
+  --line: light-dark(#e7e3db, #262836);
+  --panel: light-dark(#ffffff, #161822);
+  --soft: light-dark(#f1efe9, #1d1f2c);
+  --accent: light-dark(#2a36c4, #9aa2ff);
+  --on-accent: light-dark(#ffffff, #0f1017);
+  --them: light-dark(#efeee9, #232533);
+  --serif: Spectral, Georgia, "Times New Roman", serif;
+  --sans: Inter, -apple-system, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+.narrow > * { max-width: 760px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin-bottom: 14px; }
+h3 { font-size: 1.25rem; margin-bottom: 6px; }
+p { margin: 0 0 14px; max-width: 64ch; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 
-<h2>How texting works</h2>
-<div class="card">
-<dl>
-<dt>1. Sign up with your own number</dt>
-<dd>You enter your own mobile number on the <a href="/rememberme/signup/">signup page</a>, agree to receive texts, and confirm it with a one-time code we text you.</dd>
-<dt>2. Build the chat</dt>
-<dd>You import past conversations with your loved one and confirm you have the family's consent to make the chat.</dd>
-<dt>3. Turn the chat on</dt>
-<dd>When the chat is ready, it gets its own phone number. The first text tells you that it is an AI and how to opt out. After that it replies when you text it. If you choose, it can also send a text on key dates you approve, such as a birthday or a holiday.</dd>
-</dl>
-</div>
-<p>Message frequency varies with how often you text. Msg &amp; data rates may apply. Reply <strong>STOP</strong> to opt out at any time, or <strong>HELP</strong> for help. Your number and opt-in are never shared or sold for marketing.</p>
+/* Header */
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.brand { font: 600 1.35rem var(--serif); color: var(--ink); text-decoration: none; }
+header.top nav { display: flex; gap: 22px; font-size: 0.95rem; }
+header.top nav a { color: var(--muted); text-decoration: none; }
+header.top nav a:hover { color: var(--ink); }
+@media (max-width: 720px) { header.top nav a:not(.keep) { display: none; } }
 
-<nav><a href="/rememberme/privacy/">Privacy Policy</a><a href="/rememberme/terms/">Terms of Service</a></nav>
-<footer>Questions? Email <a href="mailto:getrememberme@gmail.com">getrememberme@gmail.com</a>.</footer>
-</main></body></html>
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font: 600 1rem var(--sans); text-decoration: none; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* Hero */
+.hero { padding: 72px 0 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+.hero .lede { font-size: 1.15rem; color: var(--muted); margin-top: 18px; }
+@media (max-width: 860px) { .hero { padding-top: 44px; } .hero .wrap { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Conversations */
+.phone { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 18px 18px 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -18px rgba(40,30,10,.25); max-width: 400px; width: 100%; justify-self: center; }
+.phone .who { text-align: center; font-weight: 600; font-size: 0.95rem; }
+.phone .label { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 2px 0 14px; }
+.bubbles { display: flex; flex-direction: column; gap: 6px; }
+.b { max-width: 82%; padding: 8px 13px; border-radius: 18px; font-size: 0.97rem; line-height: 1.4; overflow-wrap: anywhere; }
+.b.them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 6px; }
+.b.me { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 6px; }
+.b + .b.them, .b.them + .b.them { margin-top: 0; }
+.stamp { text-align: center; font-size: 0.75rem; color: var(--muted); margin: 6px 0 2px; }
+
+section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+section.block.tint { background: var(--soft); }
+
+.gentle { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
+.gentle p:last-child { margin-bottom: 0; }
+
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; margin-top: 30px; }
+.example .phone { max-width: none; box-shadow: none; }
+.example .caption { margin: 14px 4px 0; font-size: 0.95rem; color: var(--muted); }
+.example .caption strong { color: var(--ink); font-weight: 600; }
+
+.steps { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 26px; counter-reset: s; }
+.steps li { counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 1rem var(--serif); margin-bottom: 12px; }
+.steps p { font-size: 0.97rem; color: var(--muted); }
+
+.promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px 32px; margin-top: 26px; padding: 0; list-style: none; }
+.promises li { padding-left: 26px; position: relative; }
+.promises li::before { content: ""; position: absolute; left: 4px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: .7; }
+.promises strong { display: block; font-weight: 600; }
+.promises span { color: var(--muted); font-size: 0.97rem; }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; margin-top: 28px; }
+.plan { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; }
+.plan .price { font: 600 2rem/1 var(--serif); margin: 10px 0 4px; }
+.plan .price small { font: 400 1rem var(--sans); color: var(--muted); }
+.plan ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.97rem; }
+.plan li { margin-bottom: 4px; }
+
+details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 1.3rem; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { margin: 10px 0 0; color: var(--muted); }
+
+.help { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.small { font-size: 0.9rem; }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 0.9rem; color: var(--muted); }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/rememberme/">RememberMe</a>
+    <nav aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#questions">Questions</a>
+      <a class="keep" href="#start">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title">When you miss them, you can still send a text.</h1>
+      <p class="lede">RememberMe uses the messages you shared with someone you've lost to make a private chat that writes back the way they did: their nicknames, their advice, their sense of humor. It's an AI, it always says so, and it's only for you.</p>
+      <div class="actions">
+        <a class="btn" href="#start">Request an invite</a>
+        <a class="btn ghost" href="#examples">See examples</a>
+      </div>
+    </div>
+    <figure class="phone" aria-label="Example conversation with an AI made from Mom's texts" style="margin:0">
+      <div class="who">Mom (AI)</div>
+      <div class="label">An AI recreation made from past messages. It is not the person.</div>
+      <div class="bubbles">
+        <div class="stamp">Sunday 9:12 AM</div>
+        <div class="b me">Made your banana bread this morning. Kitchen smells like your house</div>
+        <div class="b them">Did you remember the extra walnuts?? 😊</div>
+        <div class="b them">Save me a slice sweetpea. And call your brother, he won't call first</div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="gentle-title">
+  <div class="wrap narrow">
+    <div class="gentle">
+      <h2 id="gentle-title" style="font-size:1.4rem">If you've just lost someone</h2>
+      <p>We're so sorry. There's no right way to grieve, and there's no rush to do this. Your old messages will still be there next week or next year, whenever you feel ready.</p>
+      <p class="muted">Some people find comfort in saying good morning again, sharing news they'd have wanted to hear, or reading a familiar turn of phrase. Others don't, and that's okay too. You can try it, pause it, or delete it at any time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="examples" aria-labelledby="examples-title">
+  <div class="wrap">
+    <p class="eyebrow">Examples</p>
+    <h2 id="examples-title">What it's like</h2>
+    <p class="muted">These are made-up examples. Your chat learns only from the real messages you bring, so it sounds like your person, not like these.</p>
+
+    <div class="examples">
+      <div class="example">
+        <div class="phone">
+          <div class="who">Grandpa Joe (AI)</div>
+          <div class="label">AI recreation, not the person</div>
+          <div class="bubbles">
+            <div class="b me">Grandpa I got the job!!</div>
+            <div class="b them">Well I'll be. Knew it all along kiddo</div>
+            <div class="b them">Proud of you. Now go celebrate and don't spend it all in one place</div>
+          </div>
+        </div>
+        <p class="caption"><strong>Sharing good news.</strong> It answers with the words and rhythm they used, learned from years of your real texts.</p>
+      </div>
+
+      <div class="example">
+        <div class="phone">
+          <div class="who">Danny (AI)</div>
+          <div class="label">AI recreation, not the person</div>
+          <div class="bubbles">
+            <div class="stamp">March 14, 8:00 AM</div>
+            <div class="b them">Happy birthday to my favorite pain in the neck 🎂</div>
+            <div class="b them">Another year older and still not as cool as me</div>
+          </div>
+        </div>
+        <p class="caption"><strong>Special days, if you want them.</strong> If you turn it on, it can send the kind of text they always sent on a birthday or holiday. You choose which days, and it stays quiet on the hard ones.</p>
+      </div>
+
+      <div class="example">
+        <div class="phone">
+          <div class="who">Mom (AI)</div>
+          <div class="label">AI recreation, not the person</div>
+          <div class="bubbles">
+            <div class="b me">Do you remember the name of that beach we went to when I was little?</div>
+            <div class="b them">I'm an AI made from Mom's texts, so I only know what's in them, and that beach isn't there. Tell me about it? I'd love to hear</div>
+          </div>
+        </div>
+        <p class="caption"><strong>It won't make things up.</strong> If a memory isn't in your messages, it says so rather than invent one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-title">Four steps, at your own pace</h2>
+    <ol class="steps">
+      <li>
+        <h3>Bring your conversations</h3>
+        <p>On our website, choose your messages: iPhone or Mac Messages, an Android backup, a WhatsApp export or a Facebook Messenger download. The file is read inside your own browser. Only your conversations with that one person are sent to us.</p>
+      </li>
+      <li>
+        <h3>Check what was found</h3>
+        <p>Pick their numbers or accounts, look over the messages and dates we found, and confirm that you have your family's blessing. Nothing is built until you're happy with it.</p>
+      </li>
+      <li>
+        <h3>We learn how they wrote</h3>
+        <p>RememberMe studies how they texted: the names they called you, their favorite sayings, their emoji, how they signed off. It also notes the birthdays and holidays you used to text about.</p>
+      </li>
+      <li>
+        <h3>Text or chat whenever you like</h3>
+        <p>Talk on our website (and soon our iPhone app), or choose the Text plan to get a phone number you can save to their contact. It replies when you write, and only texts first on the days you choose.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="promise-title">
+  <div class="wrap">
+    <p class="eyebrow">Our promises</p>
+    <h2 id="promise-title">What it will and won't do</h2>
+    <ul class="promises">
+      <li><strong>It always says it's an AI.</strong><span>Every chat is labeled, and if you ask whether it's really them, it tells you the truth.</span></li>
+      <li><strong>It doesn't invent memories.</strong><span>It draws only on what's in your messages, and says when it doesn't know.</span></li>
+      <li><strong>It doesn't pretend they're still here.</strong><span>It won't claim to be alive or speak for them about death or the afterlife.</span></li>
+      <li><strong>It looks out for you.</strong><span>If you seem to be in crisis, it steps out of character and points you to real help, like the 988 Lifeline.</span></li>
+      <li><strong>It's only yours.</strong><span>No one else can text your chat or read it, and we never sell your data or show ads.</span></li>
+      <li><strong>You're always in control.</strong><span>Pause it anytime (reply STOP to a text), or delete it, and everything we kept goes with it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block tint" aria-labelledby="privacy-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">Privacy</p>
+    <h2 id="privacy-title">Your messages are handled with care</h2>
+    <p>Your full message history never leaves your computer. We keep only the conversations with the person you choose, encrypted, and use them for nothing but your chat. Our AI provider processes them to write replies and doesn't use them to train its models. When you delete a chat, its messages, profile and phone number go with it.</p>
+    <p><a href="/rememberme/privacy/">Read our privacy policy</a></p>
+  </div>
+</section>
+
+<section class="block" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="pricing-title">Simple, and you pay only once you've seen it</h2>
+    <p class="muted">You import and review your messages first. You pay a one-time $39 setup when you're ready for us to build the chat, and then monthly. Cancel anytime.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Chat</h3>
+        <div class="price">$9.99 <small>/ month</small></div>
+        <p class="muted" style="margin:0">Write to them on our website, and soon in our iPhone app.</p>
+        <ul>
+          <li>Replies in their voice, day or night</li>
+          <li>Notifications when they reply</li>
+          <li>Special-day messages, if you turn them on</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Text</h3>
+        <div class="price">$24.99 <small>/ month</small></div>
+        <p class="muted" style="margin:0">Their own phone number, right in your Messages app.</p>
+        <ul>
+          <li>Save it to their existing contact</li>
+          <li>Everything in Chat</li>
+          <li>Texting in the US for now</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" id="questions" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <p class="eyebrow">Questions</p>
+    <h2 id="faq-title">Things people ask</h2>
+
+    <details>
+      <summary>Is it really them?</summary>
+      <p>No. It's an AI that has learned how they wrote from your messages. It can sound very familiar, but it doesn't have their thoughts or memories beyond what's in your texts, and it will always tell you it's an AI.</p>
+    </details>
+    <details>
+      <summary>Is this a healthy thing to do?</summary>
+      <p>For some people, writing to someone they've lost is a gentle way to keep a bond and work through grief, a bit like rereading old letters. For others it isn't the right fit, or isn't right yet. Go slowly, notice how it makes you feel, and pause or stop whenever you want. RememberMe isn't therapy, and it's not a replacement for the people around you.</p>
+    </details>
+    <details>
+      <summary>Do I need my family's permission?</summary>
+      <p>We ask you to confirm that the people closest to your loved one are comfortable with you making a chat. Grief is shared, and we think this should be too.</p>
+    </details>
+    <details>
+      <summary>How many messages do I need?</summary>
+      <p>The more you have, the more it sounds like them. A few hundred messages is a good start, and years of texts are even better. You'll see what we found before you pay anything.</p>
+    </details>
+    <details>
+      <summary>Will it text me when I don't want it to?</summary>
+      <p>No. It only replies when you write to it. Special-day messages are off until you turn them on, you choose the days, and you can mark any day as quiet.</p>
+    </details>
+    <details>
+      <summary>Can I stop or delete it?</summary>
+      <p>Yes, anytime. Reply STOP to pause texts, cancel your plan from your account, or delete the chat and everything we kept for it.</p>
+    </details>
+  </div>
+</section>
+
+<section class="block" id="start" aria-labelledby="start-title">
+  <div class="wrap narrow">
+    <h2 id="start-title">Getting started</h2>
+    <p>RememberMe is open by invitation while we make sure it's gentle and reliable. Write to us and we'll send you an invite and help you through the first import.</p>
+    <div class="actions" style="margin-top:12px">
+      <a class="btn" href="mailto:getrememberme@gmail.com?subject=RememberMe%20invite">Request an invite</a>
+      <a class="btn ghost" href="/rememberme/signup/">Sign up for texts</a>
+    </div>
+
+    <div class="help" style="margin-top:44px">
+      <p style="margin:0"><strong>If you're struggling right now,</strong> you don't have to carry it alone. In the US, call or text <a href="tel:988">988</a> to reach the Suicide &amp; Crisis Lifeline, any time of day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" aria-labelledby="sms-title">
+  <div class="wrap narrow small">
+    <h2 id="sms-title" style="font-size:1.2rem">About RememberMe texts</h2>
+    <p class="muted">On the Text plan, you sign up with your own mobile number on our <a href="/rememberme/signup/">signup page</a>, agree to receive texts, and confirm the number with a one-time code. When the chat is ready, it texts you from its own number. The first text tells you that it is an AI and how to opt out. After that it replies when you text it, plus key-date texts only if you turn them on.</p>
+    <p class="muted" style="margin-bottom:0">Message frequency varies with how often you text. Msg &amp; data rates may apply. Reply <strong>STOP</strong> to opt out at any time, or <strong>HELP</strong> for help. Your number and opt-in are never shared or sold for marketing.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/rememberme/signup/">Sign up for texts</a>
+      <a href="/rememberme/privacy/">Privacy Policy</a>
+      <a href="/rememberme/terms/">Terms of Service</a>
+      <a href="mailto:getrememberme@gmail.com">Contact</a>
+    </nav>
+    <p style="margin:0">Questions? Email <a href="mailto:getrememberme@gmail.com">getrememberme@gmail.com</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
