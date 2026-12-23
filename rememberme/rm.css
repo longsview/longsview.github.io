@@ -86,6 +86,21 @@ section.block.tint { background: var(--soft); }
 .plan .price small { font: 400 1rem var(--sans); color: var(--muted); }
 .plan ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.97rem; }
 .plan li { margin-bottom: 4px; }
+.plan .h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.plan .yr { margin: 0 0 12px; font-size: 0.95rem; font-weight: 500; color: var(--accent); }
+.costs { width: 100%; border-collapse: collapse; margin: 18px 0 14px; font-size: 0.97rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.costs th, .costs td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.costs th { font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+.costs tbody tr:last-child td { border-bottom: 0; }
+.costs td:first-child { font-weight: 600; width: 28%; }
+.costs td:nth-child(2) { white-space: nowrap; }
+.costs td small { color: var(--muted); font-size: 0.85rem; }
+.costs td:last-child { color: var(--muted); }
+@media (max-width: 640px) {
+  .costs thead { display: none; }
+  .costs tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .costs td { display: block; width: auto !important; padding: 4px 16px; border: 0; }
+}
 
 details { border-bottom: 1px solid var(--line); padding: 16px 0; }
 details:first-of-type { border-top: 1px solid var(--line); }
