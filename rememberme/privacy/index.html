@@ -26,7 +26,7 @@
 <p>You can talk with the chat by text message, on WhatsApp, on our website, or in the RememberMe iPhone app, depending on the plan you choose. We keep the messages you send to the chat and its replies so that it can follow the conversation and so you can see them on the website and in the app.</p>
 
 <h2>The iPhone app</h2>
-<p>The RememberMe iPhone app lets you sign in with your email, read and write to the chat, get notifications, subscribe, and delete your account. It uses the same account and data as the website and doesn't collect anything extra about you. It has no ads, no analytics or tracking tools, and doesn't track you across other apps or websites. It doesn't ask for your location, contacts, photos, camera or microphone. Importing conversations still happens on the website.</p>
+<p>The RememberMe iPhone app lets you sign in with your email, read and write to the chat, get notifications, subscribe, and delete your account. It uses the same account and data as the website. To keep it working well it also tells us how long the app was open (a random session number and the seconds, linked to your account) and, if the app crashes or freezes, sends Apple's crash report: technical details such as the app and iOS version and where in the code it failed. These never include your messages. It has no ads and no third-party analytics or tracking tools, and doesn't track you across other apps or websites. It doesn't ask for your location, contacts, photos, camera or microphone. Importing conversations still happens on the website.</p>
 <p>Your sign-in is kept on your iPhone as a secure cookie, so you stay signed in. Signing out or deleting your account removes it.</p>
 
 <h2>Notifications</h2>
@@ -58,6 +58,10 @@
 
 <h2>Where your data is stored</h2>
 <p>RememberMe runs on servers rented from Fly.io in the United States. Our database (your account, chats, texts and key dates) is a managed database at Fly.io. The imported conversations, profiles, photos, videos and voice messages are kept in Tigris object storage, which works with Fly.io, and we encrypt them ourselves before they are stored, so the storage provider can't read them. We use Upstash, through Fly.io, only to count sign-in attempts and messages to stop abuse; it holds scrambled counters, never your phone number, email, address or messages. These providers store data for us and don't use it for anything else.</p>
+
+<h2>Keeping RememberMe working</h2>
+<p>We keep daily totals, such as how many people signed up, how many messages were sent and received, and how long visits to the website and the app last, so we can see how the service is doing. These totals never include what anyone wrote, and they don't say who did what. We also record how long each visit lasted, linked to your account, and that record is deleted when you delete your account. If the website or the app runs into an error or crashes, it sends us a short technical report (such as the error message, the page or app version and where in the code it happened), never your messages.</p>
+<p>We use Sentry, in the United States, to collect and sort these error and crash reports. Before a report leaves our servers we remove phone numbers, email addresses, sign-in links and anything you typed. Sentry keeps reports for up to 90 days and doesn't use them for anything else.</p>
 
 <h2>Security</h2>
 <p>Data is sent over encrypted connections and is reachable only by your signed-in account. Imported conversations, profiles, photos, videos and voice messages are encrypted at rest with keys only RememberMe holds, and our database is encrypted at rest by our provider. No system is perfectly secure, so please contact us if you notice a problem.</p>
